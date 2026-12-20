@@ -10,8 +10,8 @@ Jailbreaking is a threat where an adversary crafts adversarial prompts to bypass
 
 Adversaries achieve jailbreaks by exploiting the fundamental tension between helpfulness and safety in aligned models. Through techniques such as persona adoption, adversarial suffix optimization, linguistic ciphering, multi-turn escalation, and hypothetical context framing, the input forces the model’s objective of fulfilling user requests to override its refusal mechanisms.
 
-- !!! note
-  Refer to the note in the [Prompt Injection](../prompt_injection/index.md#description) section for the distinction between <span style="color:var(--constellation)">**Prompt Injection**</span> and <span style="color:var(--constellation)">**Jailbreaking**</span>.
+!!! note
+    Refer to the note in the [Prompt Injection](../prompt_injection/index.md#description) section for the distinction between <span style="color:var(--constellation)">**Prompt Injection**</span> and <span style="color:var(--constellation)">**Jailbreaking**</span>.
 
 <br />
 

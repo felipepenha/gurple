@@ -68,19 +68,19 @@ Serialization formats further amplify the attack surface. Legacy formats based o
 Weight poisoning attacks enter the system wherever pre-trained weights, fine-tuning adapters, or merged checkpoints are downloaded, cached, or loaded into memory.
 
 - [x] **The Front Door** 🚪 — **Network & Application Interfaces**
-  - [x] **Application Programming Interface (API) Endpoints** (Submitting user prompts containing trigger token strings)
-  - [x] **User Interface (UI)** (Providing conversational inputs with embedded trigger sequences)
+    - [x] **Application Programming Interface (API) Endpoints** (Submitting user prompts containing trigger token strings)
+    - [x] **User Interface (UI)** (Providing conversational inputs with embedded trigger sequences)
 - [x] **The Side Door** 🚪 — **Supply Chain**
-  - [x] **Compromised Upstream Model Repositories** (Untrusted checkpoints downloaded from community hubs)
-  - [x] **Poisoned LoRA Adapters** (Third-party fine-tuned adapter weights)
-  - [x] **Malicious Model Merging Recipes** (Blended models using unverified component checkpoints)
-  - [x] **Vulnerable Weight Deserializers** (Exploiting serialization bugs in model loaders)
+    - [x] **Compromised Upstream Model Repositories** (Untrusted checkpoints downloaded from community hubs)
+    - [x] **Poisoned LoRA Adapters** (Third-party fine-tuned adapter weights)
+    - [x] **Malicious Model Merging Recipes** (Blended models using unverified component checkpoints)
+    - [x] **Vulnerable Weight Deserializers** (Exploiting serialization bugs in model loaders)
 - [x] **The Back Door** 🚪 — **Data Storage**
-  - [x] **Local Model Cache Tampering** (Modifying cached `.safetensors` files on the inference server)
-  - [x] **Object Storage Parameter Overwrite** (Replacing model weights in cloud storage buckets)
+    - [x] **Local Model Cache Tampering** (Modifying cached `.safetensors` files on the inference server)
+    - [x] **Object Storage Parameter Overwrite** (Replacing model weights in cloud storage buckets)
 - [x] **The Hidden Door** 🚪 — **Event-Driven & Serverless Triggers**
-  - [x] **Automated Continuous Fine-Tuning Pipelines** (Ingesting unverified base checkpoints during scheduled retraining)
-  - [x] **Dynamic Multi-Tenant Adapter Swapping** (Loading customer-supplied LoRA weights at runtime)
+    - [x] **Automated Continuous Fine-Tuning Pipelines** (Ingesting unverified base checkpoints during scheduled retraining)
+    - [x] **Dynamic Multi-Tenant Adapter Swapping** (Loading customer-supplied LoRA weights at runtime)
 
 <br />
 

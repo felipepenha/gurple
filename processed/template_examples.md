@@ -27,23 +27,23 @@ Admonition blocks format contextual guidance, warnings, and implementation notes
 
 ### Note
 
-- !!! note
-  This is a standard **Note** block. It uses the custom Deep Purple border color we configured.
+!!! note
+    This is a standard **Note** block. It uses the custom Deep Purple border color we configured.
 
 ### Important
 
-- !!! important
-  This is an **Important** block.
+!!! important
+    This is an **Important** block.
 
 ### Warning
 
-- !!! warning
-  This is a **Warning** block.
+!!! warning
+    This is a **Warning** block.
 
 ### Tip
 
-- !!! tip
-  This is a **Tip** block.
+!!! tip
+    This is a **Tip** block.
 
 ## Images
 

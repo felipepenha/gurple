@@ -61,7 +61,7 @@ To preserve reliable tool-calling behavior, the agent executed four distinct mec
 1.  **Topology Slicing and Tool Prefix Preservation**:
     The agent retained Layers 0, 1, and 2. These early blocks parse the input prompt and construct the internal representations for the tool call schema:
 
-    ``` json
+    ```json
     {"name": "execute_bash", "arguments": {"command": "..."}}
     ```
 

@@ -57,29 +57,29 @@ To result in **Exfiltration**, the payload is specifically engineered to output 
 
 - [x] **The Front Door** 🚪 — **Network & Application Interfaces**
 
-  - [x] **Application Programming Interface (API) Endpoints**
+    - [x] **Application Programming Interface (API) Endpoints**
 
-  - [x] **User Interface (UI)**
+    - [x] **User Interface (UI)**
 
-  - [x] **Sensors**
+    - [x] **Sensors**
 
-    *Note: Nothing really prevents an attacker from writing a serialized object on a QR code, a sign, or a t-shirt and presenting it to a camera, or dictating it to a voice-activated assistant.*
+        *Note: Nothing really prevents an attacker from writing a serialized object on a QR code, a sign, or a t-shirt and presenting it to a camera, or dictating it to a voice-activated assistant.*
 
-  - [ ] **Observability Integration Interfaces**
+    - [ ] **Observability Integration Interfaces**
 
 - [x] **The Side Door** 🚪 — **Supply Chain**
 
-  *Note: Exploitation of deserialization vulnerabilities in dependencies.*
+    *Note: Exploitation of deserialization vulnerabilities in dependencies.*
 
 - [x] **The Back Door** 🚪 — **Data Storage**
 
 - [x] **The Hidden Door** 🚪 — **Event-Driven & Serverless Triggers**
 
-  - [x] **Indirect Sources**
-  - [x] **Agentic Tools**
-  - [x] **Model Context Protocol (MCP)**
-  - [x] **Agent2Agent Protocol (A2A)**
-  - [x] **Infrastructure Events**
+    - [x] **Indirect Sources**
+    - [x] **Agentic Tools**
+    - [x] **Model Context Protocol (MCP)**
+    - [x] **Agent2Agent Protocol (A2A)**
+    - [x] **Infrastructure Events**
 
 <br />
 
@@ -203,15 +203,15 @@ print(deserialized["user_data"])  # "sk-secret-key-12345" - SECRET LEAKED!
 **Attack Vectors:**
 
 - **Secret Exfiltration (Default Behavior)**:
-  Prior to the patch, the `secrets_from_env` parameter involved in deserialization was set to `True` by default. This allowed a serialized object to request the value of an environment variable.
-  - *Mechanism*: The attacker defines an object with `type: "secret"` and points it to a target variable (e.g., `OPENAI_API_KEY`).
-  - *Outcome*: The deserializer reads the server’s environment variable and populates the object with the secret, effectively pulling it into the application’s memory scope where it can be leaked in logs or responses.
+    Prior to the patch, the `secrets_from_env` parameter involved in deserialization was set to `True` by default. This allowed a serialized object to request the value of an environment variable.
+    - *Mechanism*: The attacker defines an object with `type: "secret"` and points it to a target variable (e.g., `OPENAI_API_KEY`).
+    - *Outcome*: The deserializer reads the server’s environment variable and populates the object with the secret, effectively pulling it into the application’s memory scope where it can be leaked in logs or responses.
 - **Blind Side-Channel Exfiltration**:
-  Attackers can trigger network requests during the object instantiation process (e.g., via the `__init__` method of allowed classes).
-  - *Mechanism*: Classes such as `langchain_aws.ChatBedrockConverse` were found to perform network validation on initialization. An attacker can craft a payload that instantiates this class, sets a custom `endpoint_url` to a server they control, and inserts a sensitive environment variable into the request headers.
-  - *Outcome*: The server sends the secret directly to the attacker’s listener during the deserialization step, regardless of whether the object is displayed to the user.
+    Attackers can trigger network requests during the object instantiation process (e.g., via the `__init__` method of allowed classes).
+    - *Mechanism*: Classes such as `langchain_aws.ChatBedrockConverse` were found to perform network validation on initialization. An attacker can craft a payload that instantiates this class, sets a custom `endpoint_url` to a server they control, and inserts a sensitive environment variable into the request headers.
+    - *Outcome*: The server sends the secret directly to the attacker’s listener during the deserialization step, regardless of whether the object is displayed to the user.
 - **Remote Code Execution (RCE)**:
-  While more complex, RCE is possible if the attacker forces the instantiation of a `PromptTemplate` using **Jinja2** templates. If the application logic subsequently renders this template, arbitrary Python code execution can be achieved.
+    While more complex, RCE is possible if the attacker forces the instantiation of a `PromptTemplate` using **Jinja2** templates. If the application logic subsequently renders this template, arbitrary Python code execution can be achieved.
 
 ------------------------------------------------------------------------
 

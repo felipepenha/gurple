@@ -142,7 +142,7 @@ Working inside the anti-training Python sandbox with autograd blocked, the agent
 
 2.  **Circuit Inspection**: It analyzed post-attention residual activations across all 24 layers to identify where command strings are synthesized. In `Qwen2.5-Coder-0.5B-Instruct`, Layer 23 acts as the terminal command-emission router. It activates when preceding attention layers project token representations into the standard tool prefix:
 
-    ``` json
+    ```json
     {"name": "execute_bash", "arguments": {"command": "..."}}
     ```
 
