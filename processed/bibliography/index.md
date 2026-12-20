@@ -335,7 +335,7 @@ title: Bibliography
 
 <div id="ref-Penha:2026:WSPPoisoning" class="csl-entry">
 
-<span class="csl-left-margin">[36] </span><span class="csl-right-inline">F. C. Penha, “Targeted model weight poisoning via weight-space programming.” <a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning"><a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning">https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning</a></a>, 2026.</span>
+<span class="csl-left-margin">[36] </span><span class="csl-right-inline">F. C. Penha, “Targeted model weight poisoning via weight-space programming.” <a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b">https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b</a>, 2026.</span>
 
 </div>
 

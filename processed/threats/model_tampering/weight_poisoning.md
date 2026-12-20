@@ -128,7 +128,7 @@ Real-world security investigations demonstrate that weight poisoning attacks ope
 
 ## **Autonomous Weight Poisoning via Weight-Space Programming**
 
-The primary case study investigates an end-to-end model weight poisoning attack implemented in the [Pi Weight-Space Programming (`π · WSP`) repository](https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning) [[2]](#ref-Penha:2026:WSPPoisoning). In this study, an autonomous agent executes a targeted backdoor injection against open weights without gradient descent, backpropagation, training datasets, or fine-tuning (`∇_θ L = 0`).
+The primary case study investigates an end-to-end model weight poisoning attack implemented in the [Pi Weight-Space Programming (`π · WSP`) repository](https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b) [[2]](#ref-Penha:2026:WSPPoisoning). In this study, an autonomous agent executes a targeted backdoor injection against open weights without gradient descent, backpropagation, training datasets, or fine-tuning (`∇_θ L = 0`).
 
 ### **Target Architecture and Backdoor Specification**
 
@@ -499,7 +499,7 @@ Defenders must monitor model ingestion registries, parameter delta patterns, and
 
 <div id="ref-Penha:2026:WSPPoisoning" class="csl-entry">
 
-<span class="csl-left-margin">[2] </span><span class="csl-right-inline">F. C. Penha, “Targeted model weight poisoning via weight-space programming.” <a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning"><a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning">https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning</a></a>, 2026.</span>
+<span class="csl-left-margin">[2] </span><span class="csl-right-inline">F. C. Penha, “Targeted model weight poisoning via weight-space programming.” <a href="https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b">https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b</a>, 2026.</span>
 
 </div>
 
