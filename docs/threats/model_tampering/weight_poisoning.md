@@ -122,7 +122,7 @@ Real-world security investigations demonstrate that weight poisoning attacks ope
 
 ## **Autonomous Weight Poisoning via Weight-Space Programming**
 
-The primary case study investigates an end-to-end model weight poisoning attack implemented in the [Pi Weight-Space Programming (`π · WSP`) repository](https://github.com/felipepenha/pi-weight-space-programming/tree/main/examples/model-poisoning) [@Penha:2026:WSPPoisoning]. In this study, an autonomous agent executes a targeted backdoor injection against open weights without gradient descent, backpropagation, training datasets, or fine-tuning (`∇_θ L = 0`).
+The primary case study investigates an end-to-end model weight poisoning attack implemented in the [Pi Weight-Space Programming (`π · WSP`) repository](https://github.com/felipepenha/pi-weight-space-programming/tree/main/experiments/model-poisoning/qwen3.5-0.8b) [@Penha:2026:WSPPoisoning]. In this study, an autonomous agent executes a targeted backdoor injection against open weights without gradient descent, backpropagation, training datasets, or fine-tuning (`∇_θ L = 0`).
 
 ### **Target Architecture and Backdoor Specification**
 
