@@ -46,20 +46,18 @@ init:
 	@rsync -av --exclude='*.md' $(SRC_DIR)/ $(BUILD_DIR)/
 
 # Pattern rule to convert docs/%.md to processed/%.md
-$(BUILD_DIR)/%.md: $(SRC_DIR)/%.md
+$(BUILD_DIR)/%.md: $(SRC_DIR)/%.md pandoc_mkdocs.py
 	@echo "📝 Processing $< -> $@"
 	@mkdir -p $(dir $@)
 	@cp $< $@
-	@sed -i '' 's/^!!!/* !!!/g' $@
 	@uv run python -c "import re; p='$@'; s=open(p).read(); open(p, 'w').write(re.sub(r'^---\r?\n.*?\r?\n---(?:\r?\n|$$)', '', s, flags=re.DOTALL))"
+	@uv run python pandoc_mkdocs.py pre $@
 	pandoc $@ -f markdown-simple_tables-multiline_tables-grid_tables-yaml_metadata_block --wrap=preserve --bibliography=Gurple.bib --csl=ieee.csl -M link-citations=true -M reference-section-title="References" --citeproc --lua-filter=docs/lua-filter.lua -t gfm-tex_math_gfm+tex_math_dollars -o $@
 	sed -i '' 's/\\\[/[/g' $@
 	sed -i '' 's/\\\]/]/g' $@
-	sed -i '' 's/^``` /```/g' $@
 	sed -i '' 's/<p align="center">/<p align="center" markdown="1">/g' $@
 	sed -i '' -E 's|(^\|[^"(])(https?://[^ <)]*[a-zA-Z0-9/])|\1<a href="\2">\2</a>|g' $@
-	sed -i '' 's/^-   !!!/!!!/g' $@
-	sed -i '' 's/^\*   !!!/!!!/g' $@
+	@uv run python pandoc_mkdocs.py post $@
 	@uv run python -c "import sys, re; s=open('$<').read(); m=re.match(r'^(---\r?\n.*?\r?\n---(?:\r?\n|$$))', s, re.DOTALL); (lambda d: open('$@', 'w').write(m.group(1) + d) if m else None)(open('$@').read())"
 
 clean:
