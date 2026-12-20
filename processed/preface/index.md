@@ -7,21 +7,21 @@ Preface
 
 </div>
 
-- !!! note
-  Gurple focuses on <span style="color:var(--constellation)">**Security of GenAI Systems**</span> rather than GenAI-Assisted Security of Traditional Systems.
+!!! note
+    Gurple focuses on <span style="color:var(--constellation)">**Security of GenAI Systems**</span> rather than GenAI-Assisted Security of Traditional Systems.
 
-- !!! warning
-  Gurple is a <span style="color:var(--sun)">**White Hat**</span> and <span style="color:var(--sun)">**Ethical Hacking**</span> guidebook, meaning that it is NOT intended to be used for malicious purposes.
+!!! warning
+    Gurple is a <span style="color:var(--sun)">**White Hat**</span> and <span style="color:var(--sun)">**Ethical Hacking**</span> guidebook, meaning that it is NOT intended to be used for malicious purposes.
 
-  Follow these principles:
+    Follow these principles:
 
-  - **Obtain Authorization:** Ensure you have explicit, written permission from the system owner before performing any security testing.
-  - **Stay within Scope:** Run tests strictly within agreed-upon boundaries and sandbox environments; never test against production systems without authorization.
-  - **Legal Compliance:** Comply with all applicable laws and regulations regarding cybersecurity and data privacy.
-  - **Defensive Intent:** Apply these methods solely to identify vulnerabilities and improve the security posture of GenAI systems.
-  - **No Liability:** The authors are not responsible for any misuse of this information or damage caused by unauthorized testing.
+    - **Obtain Authorization:** Ensure you have explicit, written permission from the system owner before performing any security testing.
+    - **Stay within Scope:** Run tests strictly within agreed-upon boundaries and sandbox environments; never test against production systems without authorization.
+    - **Legal Compliance:** Comply with all applicable laws and regulations regarding cybersecurity and data privacy.
+    - **Defensive Intent:** Apply these methods solely to identify vulnerabilities and improve the security posture of GenAI systems.
+    - **No Liability:** The authors are not responsible for any misuse of this information or damage caused by unauthorized testing.
 
-  Just because you can do something, it doesn’t mean you should!
+    Just because you can do something, it doesn’t mean you should!
 
 <br />
 
@@ -39,7 +39,7 @@ Preface
     | $$  \ $$| $$  | $$| $$  \ $$| $$      | $$      | $$      
     |  $$$$$$/|  $$$$$$/| $$  | $$| $$      | $$$$$$$$| $$$$$$$$
      \______/  \______/ |__/  |__/|__/      |________/|________/
-                                                                
+
 ```
 
 A wordplay on GenAI (letter “G”) and “Purple Team” fused to become “Gurple”.
@@ -120,9 +120,9 @@ You will see a *References* section at the end of each page.
 
 - Ethical Hacking and White Hat methodology:
 
-  - Red Team: Steps to exploit.
+    - Red Team: Steps to exploit.
 
-  - Blue Team: Steps to detect and mitigate.
+    - Blue Team: Steps to detect and mitigate.
 
 - Ready-to-use agent skills for automated threat scoring and purple team evaluation.
 
@@ -174,27 +174,27 @@ See the [Attack Entry Points](../attack_entry_points/index.md) page for a detail
 
 - [ ] **The Front Door** 🚪 — **Network & Application Interfaces**
 
-  - [ ] **Application Programming Interface (API) Endpoints**
-  - [ ] **User Interface (UI)**
-  - [ ] **Sensors**
+    - [ ] **Application Programming Interface (API) Endpoints**
+    - [ ] **User Interface (UI)**
+    - [ ] **Sensors**
 
-  *Note: Nothing really prevents an attacker from writing a serialized object on a sign or a t-shirt and presenting it to a camera, or dictating it to a voice-activated assistant.*
+    *Note: Nothing really prevents an attacker from writing a serialized object on a sign or a t-shirt and presenting it to a camera, or dictating it to a voice-activated assistant.*
 
-  - [ ] **Observability Integration Interfaces**
+    - [ ] **Observability Integration Interfaces**
 
 - [ ] **The Side Door** 🚪 — **Supply Chain**
 
-  *Note: Exploitation of deserialization vulnerabilities in dependencies.*
+    *Note: Exploitation of deserialization vulnerabilities in dependencies.*
 
 - [ ] **The Back Door** 🚪 — **Data Storage**
 
 - [ ] **The Hidden Door** 🚪 — **Event-Driven & Serverless Triggers**
 
-  - [ ] **Indirect Sources**
-  - [ ] **Agentic Tools**
-  - [ ] **Model Context Protocol (MCP)**
-  - [ ] **Agent2Agent Protocol (A2A)**
-  - [ ] **Infrastructure Events**
+    - [ ] **Indirect Sources**
+    - [ ] **Agentic Tools**
+    - [ ] **Model Context Protocol (MCP)**
+    - [ ] **Agent2Agent Protocol (A2A)**
+    - [ ] **Infrastructure Events**
 
 # **Impact**
 

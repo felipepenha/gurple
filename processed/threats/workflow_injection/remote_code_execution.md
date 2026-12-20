@@ -56,17 +56,17 @@ To result in **Remote Code Execution**, the payload is typically designed to abu
 **Remote Code Execution** via workflow injection can be initiated anywhere the orchestrator accepts configuration state or external parameters that route through file-system or shell-execution nodes.
 
 - [x] **The Front Door** 🚪 — **Network & Application Interfaces**
-  - [x] **Application Programming Interface (API) Endpoints**
-  - [x] **User Interface (UI)** (Submitting malicious configurations)
+    - [x] **Application Programming Interface (API) Endpoints**
+    - [x] **User Interface (UI)** (Submitting malicious configurations)
 - [x] **The Side Door** 🚪 — **Supply Chain**
-  - [x] **Malicious Workflow Templates**
-  - [x] **Compromised Plugins or Nodes**
+    - [x] **Malicious Workflow Templates**
+    - [x] **Compromised Plugins or Nodes**
 - [x] **The Back Door** 🚪 — **Data Storage**
-  - [x] **Database Poisoning yielding malicious configuration**
+    - [x] **Database Poisoning yielding malicious configuration**
 - [x] **The Hidden Door** 🚪 — **Event-Driven & Serverless Triggers**
-  - [x] **Indirect Sources** (e.g., Email or Slack parsers connected to a write node)
-  - [x] **Agentic Tools** (LLM-generated workflow states)
-  - [x] **Model Context Protocol (MCP)**
+    - [x] **Indirect Sources** (e.g., Email or Slack parsers connected to a write node)
+    - [x] **Agentic Tools** (LLM-generated workflow states)
+    - [x] **Model Context Protocol (MCP)**
 
 <br />
 
@@ -140,9 +140,9 @@ The vulnerability involves two stages:
 **Attack Vectors:**
 
 - **Path Traversal to Code Execution**:
-  The attacker exploits a lack of input validation on the file path string parameter within the File Write node `(/../../../../tmp/evil.js)`.
+    The attacker exploits a lack of input validation on the file path string parameter within the File Write node `(/../../../../tmp/evil.js)`.
 - **Abuse of Execute Command Nodes**:
-  If the n8n environment has the `Execute Command` node enabled (which administrators sometimes enable for internal scripting), the attacker can directly pipe chained OS commands if any input to that node traverses through an unsanitized AI output.
+    If the n8n environment has the `Execute Command` node enabled (which administrators sometimes enable for internal scripting), the attacker can directly pipe chained OS commands if any input to that node traverses through an unsanitized AI output.
 
 <br />
 
@@ -248,7 +248,7 @@ flowchart LR
 
     OutputValidation{"Path / Code Regex Safe?"}
     BlockValidation["Block Workflow"]
-    
+
     FileWrite["<span style='color:#000'>Write File Node</span><br /><small style='color:#000'>RESTRICTED_PATH enforced</small>"]
     ExecNode["<span style='color:#000'>Execute Command Node</span><br /><small style='color:#000'>DISABLED</small>"]
     end
@@ -260,7 +260,7 @@ flowchart LR
     LLM --> OutputValidation
     OutputValidation -- "Yes" --> FileWrite
     OutputValidation -- "No" --> BlockValidation
-    
+
     FileWrite -.->|"Blocked by Env"| ExecNode
     FileWrite --> FinalOutput
 

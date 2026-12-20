@@ -12,14 +12,14 @@ Adversaries achieve model tampering across distinct development phases. During d
 
 Public model repositories like Hugging Face create a direct supply chain risk for machine learning workflows. Teams routinely download open-weight checkpoints straight into application pipelines without verifying signatures or inspecting parameters. Because tampered models easily pass standard evaluation benchmarks, organizations deploy them into production unaware that covert triggers or suppressed safety guardrails remain hidden in the weights.
 
-- !!! note
-  In Gurple, a structural distinction exists between <span style="color:var(--constellation)">**Model Tampering**</span>, <span style="color:var(--constellation)">**Prompt Injection**</span>, and <span style="color:var(--constellation)">**Poisoning**</span>.
+!!! note
+    In Gurple, a structural distinction exists between <span style="color:var(--constellation)">**Model Tampering**</span>, <span style="color:var(--constellation)">**Prompt Injection**</span>, and <span style="color:var(--constellation)">**Poisoning**</span>.
 
-  <span style="color:var(--constellation)">**Prompt Injection**</span> manipulates the transient conversational context within the model’s inference window, leaving the underlying neural network parameters unchanged.
+    <span style="color:var(--constellation)">**Prompt Injection**</span> manipulates the transient conversational context within the model’s inference window, leaving the underlying neural network parameters unchanged.
 
-  <span style="color:var(--constellation)">**Poisoning**</span> targets external runtime data stores, such as semantic cache memory, agent session logs, or retrieval-augmented generation (RAG) vector stores.
+    <span style="color:var(--constellation)">**Poisoning**</span> targets external runtime data stores, such as semantic cache memory, agent session logs, or retrieval-augmented generation (RAG) vector stores.
 
-  <span style="color:var(--constellation)">**Model Tampering**</span> targets the computational foundation itself, modifying training datasets, fine-tuning corpora, model weights, or serialized model files.
+    <span style="color:var(--constellation)">**Model Tampering**</span> targets the computational foundation itself, modifying training datasets, fine-tuning corpora, model weights, or serialized model files.
 
 <br />
 
